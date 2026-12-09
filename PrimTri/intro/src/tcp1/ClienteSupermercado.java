@@ -5,7 +5,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.ArrayList;
-import java.util.List;
 
 public class ClienteSupermercado {
 
@@ -13,7 +12,7 @@ public class ClienteSupermercado {
         
         String host = "localhost";
         int port = 6000;
-        List<Producto> productos = new ArrayList<>();
+        ArrayList<Producto> productos = new ArrayList<Producto>();
         
         System.out.println("Esperando servidor...");
 
@@ -24,6 +23,20 @@ public class ClienteSupermercado {
         ){
             oos.flush();
 
+            //se inventan productos
+            productos = Producto.generarCarritoCompra();
+            Producto.mostrarInfo(productos);
+
+            //se mandan al servidor
+            oos.writeObject(productos);
+
+            //el servidor devuelve el ticket INCLUYENDO IVA
+            System.out.println("\nRECIBO:\n================");
+            for (Producto p : productos) {
+                System.out.println(p.getNombre()+" x"+p.getUnidades()+": $"+ois.readDouble());
+            }
+            System.out.println("================");
+            System.out.println("TOTAL: $"+ois.readDouble());
 
             ois.close();
             oos.close();

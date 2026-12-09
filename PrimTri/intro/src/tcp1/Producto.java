@@ -11,58 +11,59 @@ public class Producto implements Serializable {
     private static String[] PRODUCTOS = {"Pan", "Leche", "Huevos", "Arroz", "Pasta", "Aceite de oliva", 
     		"Azúcar", "Sal", "Café", "Tomate frito", "Galletas", "Queso"};
 
-    public Producto(String nombre, double precio, int unidades) {
+    public Producto(String nombre, double precio, int unidades){
         this.nombre = nombre;
         this.precio = precio;
         this.unidades = unidades;
     }
 
-    public Producto() {
+    public Producto(){
         this.nombre = inventarNombre();
         this.precio = inventarPrecio();
         this.unidades = inventarUnidades();
     }
-    public static double inventarPrecio() {
-        double min = 0.67;
-        double max = 12.23;
-        return min + Math.random() * (max - min);
-    }
 
-    public static String inventarNombre() {
-        double min = 0.67;
-        double max = PRODUCTOS.length - 1;
-        int indice = (int) (min + Math.random() * (max - min));
+    //metodos para inventar las stats del producto (nombre, precio, unidades)
+    public static String inventarNombre(){
+        if (PRODUCTOS == null || PRODUCTOS.length == 0) {
+            return null; // o lanza una excepción si prefieres controlar arrays vacíos
+        }
+        int indice = (int) (Math.random() * PRODUCTOS.length);
         return PRODUCTOS[indice];
     }
-
-    public static int inventarUnidades()
-    {
+    public static double inventarPrecio(){
+        double min = 0.67;
+        double max = 12.23;
+        double valor = min + Math.random() * (max - min);
+        return Math.round(valor*100d)/100d;
+    }
+    public static int inventarUnidades(){
         int min = 1;
         int max = 8;
         return (int) (min + Math.random() * (max - min));
     }
 
-    public String getNombre() {
+    //getters y setters
+    public String getNombre(){
         return nombre;
     }
-    public double getPrecio() {
+    public double getPrecio(){
         return precio;
     }
-    public int getUnidades() {
+    public int getUnidades(){
         return unidades;
     }
-    public void setNombre(String nombre) {
+    public void setNombre(String nombre){
         this.nombre = nombre;
     }
-    public void setPrecio(double precio) {
+    public void setPrecio(double precio){
         this.precio = precio;
     }
-    public void setUnidades(int unidades) {
+    public void setUnidades(int unidades){
         this.unidades = unidades;
     }
 
     //ESTO ES UN REGALO AMIGO....
-
     public static ArrayList<Producto> generarCarritoCompra(){
         ArrayList<Producto> productos = new ArrayList<>();
         int cantidad = (int) ((Math.random() * (5) )+1);
@@ -75,11 +76,11 @@ public class Producto implements Serializable {
     }
 
     //con api streams
-    public static void mostrarInfo(ArrayList<Producto> carrito) {
+    public static void mostrarInfo(ArrayList<Producto> carrito){
         carrito.stream().forEach(producto -> System.out.println(producto.toString()));
     }
     @Override
-    public String toString() {
+    public String toString(){
         return "Producto{" +
                 "nombre='" + nombre + '\'' +
                 ", precio=" + precio +
